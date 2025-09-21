@@ -1,0 +1,28 @@
+version: '3.3'
+services:
+  postgresql:
+    image: bitnami/postgresql:latest
+    environment:
+      POSTGRES_DB: 'db'        
+      POSTGRES_USER: 'user'
+      POSTGRES_PASSWORD: 'password'
+    ports: 
+      - '5432:5432'
+    volumes:
+      -  holder:/var/lib/pgsql/data # Volumes to be mounted in the container, used for data persistence
+
+  flaskapp:
+    image:  glo-store:latest    # Replace with your Flask app image
+    depends_on:
+      - postgresql
+    environment:
+      DATABASE_HOST: 'postgresql'
+      DATABASE_NAME: 'db'
+      DATABASE_USER: 'user'
+      DATABASE_PASSWORD: 'password'
+    ports: 
+      - '8022:8080'
+
+volumes:
+   holder:
+  # Define named volumes here. These volumes can be used by services for persistent storage
